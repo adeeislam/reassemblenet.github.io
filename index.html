@@ -8,15 +8,6 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>ReassembleNet — ICCV 2025</title>
 
-  <!-- Global site tag (gtag.js) - Google Analytics -->
-  <script async src="https://www.googletagmanager.com/gtag/js?id=G-PYVRSFMDRL"></script>
-  <script>
-    window.dataLayer = window.dataLayer || [];
-    function gtag() { dataLayer.push(arguments); }
-    gtag('js', new Date());
-    gtag('config', 'G-PYVRSFMDRL');
-  </script>
-
   <link rel="icon" href="./static/images/puzzle.png">
 
   <!-- Fonts: Google Sans + Noto Sans (Nerfies-style) -->
@@ -26,18 +17,19 @@
 
   <style>
     :root {
+      /* Palm Sage & Soft Coral Rose */
       --bg: #FFFFFF;           /* pure white background */
       --surface: #FFFFFF;
-      --soft-tint: #F4F6F9;    /* crisp light cool-gray tint inside frames */
-      --ink: #1E242B;          /* clean charcoal ink */
-      --muted: #5A6572;
-      --border: #E2E7EE;
-      --accent: #2B5B84;       /* refined mineral blue */
-      --accent-hover: #204666;
-      --accent-soft: #EEF4F9;
-      --sage: #3D7A6E;         /* deep fresco teal */
-      --sage-hover: #2E6157;
-      --sage-soft: #ECF4F2;
+      --soft-tint: #F4F7F5;    /* airy sage-tinted card frame */
+      --ink: #222B28;          /* deep botanical charcoal */
+      --muted: #5A6863;
+      --border: #DCE5E1;
+      --accent: #3F6E61;       /* palm sage (primary) */
+      --accent-hover: #2E544A;
+      --accent-soft: #ECF3F0;
+      --rose: #C86D63;         /* soft coral rose (secondary) */
+      --rose-hover: #AE564D;
+      --rose-soft: #FAF0EE;
     }
 
     * {
@@ -151,7 +143,7 @@
       border: 1px solid var(--border);
       border-radius: 14px;
       padding: 2.75rem 3rem 2.4rem;
-      box-shadow: 0 4px 20px rgba(30, 36, 43, 0.035);
+      box-shadow: 0 4px 20px rgba(34, 43, 40, 0.035);
       text-align: center;
     }
 
@@ -162,8 +154,8 @@
       gap: 0.7rem;
       margin-bottom: 1.3rem;
       padding: 0.35rem 0.95rem;
-      background: var(--sage-soft);
-      border: 1px solid #C6DDD8;
+      background: var(--rose-soft);
+      border: 1px solid #ECCFC9;
       border-radius: 999px;
     }
 
@@ -178,7 +170,7 @@
       font-size: 0.82rem;
       font-weight: 600;
       letter-spacing: 0.04em;
-      color: var(--sage-hover);
+      color: var(--rose-hover);
     }
 
     h1 {
@@ -203,7 +195,7 @@
     .authors a {
       color: var(--ink);
       font-weight: 500;
-      border-bottom: 1.5px solid rgba(43, 91, 132, 0.28);
+      border-bottom: 1.5px solid rgba(63, 110, 97, 0.32);
     }
 
     .authors a:hover {
@@ -213,8 +205,9 @@
     }
 
     .authors sup {
-      color: var(--accent);
+      color: var(--rose);
       font-size: 0.72em;
+      font-weight: 600;
       margin-left: 1px;
     }
 
@@ -226,7 +219,7 @@
 
     .affils span + span::before {
       content: " · ";
-      color: #B4BEC9;
+      color: #B4C2BC;
       margin: 0 0.25rem;
     }
 
@@ -273,15 +266,15 @@
       color: #FFFFFF;
     }
 
-    .btn-sage {
-      background: var(--sage);
-      border-color: var(--sage);
+    .btn-rose {
+      background: var(--rose);
+      border-color: var(--rose);
       color: #FFFFFF;
     }
 
-    .btn-sage:hover {
-      background: var(--sage-hover);
-      border-color: var(--sage-hover);
+    .btn-rose:hover {
+      background: var(--rose-hover);
+      border-color: var(--rose-hover);
       color: #FFFFFF;
     }
 
@@ -296,7 +289,7 @@
       border-radius: 14px;
       padding: 2.5rem 3rem;
       margin-bottom: 1.75rem;
-      box-shadow: 0 2px 12px rgba(30, 36, 43, 0.025);
+      box-shadow: 0 2px 12px rgba(34, 43, 40, 0.025);
       text-align: center;
       scroll-margin-top: 5.5rem;
     }
@@ -318,7 +311,7 @@
       width: 42px;
       height: 3px;
       border-radius: 2px;
-      background: var(--accent);
+      background: var(--rose);
       margin: 0.45rem auto 0;
       opacity: 0.85;
     }
@@ -331,7 +324,7 @@
 
     .prose p {
       margin: 0 0 1rem;
-      color: #2C343D;
+      color: #2C3633;
       font-size: 1rem;
     }
 
@@ -347,7 +340,7 @@
       margin: 0 auto;
       padding-bottom: min(51.75%, 517px);
       height: 0;
-      background: #11161B;
+      background: #141A18;
       border-radius: 10px;
       overflow: hidden;
       border: 1px solid var(--border);
@@ -418,7 +411,7 @@
     }
 
     .dataset-tile:hover {
-      border-color: var(--sage);
+      border-color: var(--rose);
       transform: translateY(-2px);
     }
 
@@ -445,6 +438,7 @@
       position: relative;
       background: var(--soft-tint);
       border: 1px solid var(--border);
+      border-left: 4px solid var(--accent);
       border-radius: 8px;
       padding: 1.25rem 1.4rem;
       overflow-x: auto;
@@ -616,7 +610,7 @@
           <a href="https://arxiv.org/pdf/2505.21117" target="_blank" rel="noopener" class="btn btn-primary">
             <i class="fas fa-file-pdf"></i> Paper
           </a>
-          <a href="https://github.com/adeeislam/ReassembleNet" target="_blank" rel="noopener" class="btn btn-sage">
+          <a href="https://github.com/adeeislam/ReassembleNet" target="_blank" rel="noopener" class="btn btn-rose">
             <i class="fab fa-github"></i> Code
           </a>
           <a href="https://arxiv.org/abs/2505.21117" target="_blank" rel="noopener" class="btn">
@@ -705,7 +699,7 @@
             <img src="static/images/tab.png" alt="Results table">
           </div>
           <figcaption>
-            Results on the RePAIR dataset using Qpos for ground-truth overlap and Root Mean Square Error (RMSE) for rotation and translation.
+            Results on the RePAIR dataset using Qpos for ground-truth overlap and Root Mean Square Error (RMSE) for rotation (degrees) and translation (mm).
           </figcaption>
         </figure>
       </section>
