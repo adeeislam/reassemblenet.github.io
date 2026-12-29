@@ -1,16 +1,20 @@
-# Nerfies
+# ReassembleNet — Project Website
 
-This is the repository that contains source code for the [Nerfies website](https://nerfies.github.io).
+Source code for the official **[ReassembleNet (ICCV 2025)](https://adeeislam.github.io/reassemblenet.github.io/)** project page.
 
-If you find Nerfies useful for your work please cite:
-```
-@article{park2021nerfies
-  author    = {Park, Keunhong and Sinha, Utkarsh and Barron, Jonathan T. and Bouaziz, Sofien and Goldman, Dan B and Seitz, Steven M. and Martin-Brualla, Ricardo},
-  title     = {Nerfies: Deformable Neural Radiance Fields},
-  journal   = {ICCV},
-  year      = {2021},
+- **Project Page:** [https://adeeislam.github.io/reassemblenet.github.io/](https://adeeislam.github.io/reassemblenet.github.io/)
+- **Code Repository:** [https://github.com/adeeislam/ReassembleNet](https://github.com/adeeislam/ReassembleNet)
+- **Paper (arXiv):** [https://arxiv.org/abs/2505.21117](https://arxiv.org/abs/2505.21117)
+- **Checkpoints & Data:** [Hugging Face Models](https://huggingface.co/adeeislam/ReassembleNet) · [Hugging Face Datasets](https://huggingface.co/datasets/adeeislam/ReassembleNet-data)
+
+## Citation
+
+```bibtex
+@inproceedings{islam2025reassemblenet,
+  title={Reassemblenet: Learnable keypoints and diffusion for 2d fresco reconstruction},
+  author={Islam, Adeela and Fiorini, Stefano and James, Stuart and Morerio, Pietro and Del Bue, Alessio},
+  booktitle={2025 IEEE/CVF International Conference on Computer Vision (ICCV)},
+  pages={9048--9057},
+  year={2025},
+  organization={IEEE}
 }
-```
-
-# Website License
-<a rel="license" href="http://creativecommons.org/licenses/by-sa/4.0/"><img alt="Creative Commons License" style="border-width:0" src="https://i.creativecommons.org/l/by-sa/4.0/88x31.png" /></a><br />This work is licensed under a <a rel="license" href="http://creativecommons.org/licenses/by-sa/4.0/">Creative Commons Attribution-ShareAlike 4.0 International License</a>.
