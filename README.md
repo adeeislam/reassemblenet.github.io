@@ -2,7 +2,6 @@
 
 Source code for the official **[ReassembleNet (ICCV 2025)](https://adeeislam.github.io/reassemblenet.github.io/)** project page.
 
-- **Project Page:** [https://adeeislam.github.io/reassemblenet.github.io/](https://adeeislam.github.io/reassemblenet.github.io/)
 - **Code Repository:** [https://github.com/adeeislam/ReassembleNet](https://github.com/adeeislam/ReassembleNet)
 - **Paper (arXiv):** [https://arxiv.org/abs/2505.21117](https://arxiv.org/abs/2505.21117)
 - **Checkpoints & Data:** [Hugging Face Models](https://huggingface.co/adeeislam/ReassembleNet) · [Hugging Face Datasets](https://huggingface.co/datasets/adeeislam/ReassembleNet-data)
