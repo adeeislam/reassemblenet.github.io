@@ -6,7 +6,7 @@
         content="ReassembleNet: Learnable Keypoints and Diffusion for 2D Fresco Reconstruction (ICCV 2025)">
   <meta name="keywords" content="ReassembleNet, Fresco Reconstruction, RePAIR, Diffusion, Keypoints, ICCV 2025">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>ReassembleNet: Learnable Keypoints and Diffusion for 2D Fresco Reconstruction</title>
+  <title>ReassembleNet — ICCV 2025</title>
 
   <!-- Global site tag (gtag.js) - Google Analytics -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-PYVRSFMDRL"></script>
@@ -19,25 +19,23 @@
 
   <link rel="icon" href="./static/images/puzzle.png">
 
-  <!-- Fonts: Editorial serif for headings + clean sans for body -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Plus+Jakarta+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400&display=swap" rel="stylesheet">
 
-  <!-- Icons -->
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/jpswalsh/academicons@1/css/academicons.min.css">
 
   <style>
     :root {
-      --bg: #FAF8F5;
-      --surface: #FFFFFF;
-      --ink: #1F1D1B;
-      --muted: #5F5A54;
-      --accent: #9E4731;
-      --accent-hover: #7E3624;
-      --border: #E4DFD7;
-      --code-bg: #F2EEE8;
+      --bg: #0E1318;
+      --bg-elev: #151C24;
+      --ink: #E7ECF0;
+      --ink-soft: #9AA7B4;
+      --line: rgba(231, 236, 240, 0.12);
+      --accent: #7FB3A8;
+      --accent-ink: #0B1214;
+      --mono-bg: #11171D;
     }
 
     * {
@@ -50,110 +48,121 @@
 
     body {
       margin: 0;
-      padding: 0;
-      background-color: var(--bg);
+      background: var(--bg);
       color: var(--ink);
-      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
       font-size: 16px;
-      line-height: 1.65;
+      line-height: 1.7;
       -webkit-font-smoothing: antialiased;
     }
 
     a {
       color: var(--accent);
       text-decoration: none;
-      transition: color 0.15s ease;
     }
 
     a:hover {
-      color: var(--accent-hover);
       text-decoration: underline;
     }
 
-    .container {
-      max-width: 920px;
-      margin: 0 auto;
-      padding: 0 1.5rem;
+    /* Sticky top bar */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      backdrop-filter: blur(10px);
+      background: rgba(14, 19, 24, 0.84);
+      border-bottom: 1px solid var(--line);
     }
 
-    .container-narrow {
-      max-width: 760px;
+    .topbar-inner {
+      max-width: 1120px;
       margin: 0 auto;
-      padding: 0 1.5rem;
-    }
-
-    /* Institution logos bar */
-    .inst-bar {
-      padding: 1.75rem 1rem 0.5rem;
+      padding: 0.85rem 1.5rem;
       display: flex;
-      justify-content: center;
       align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .brand {
+      font-family: 'Fraunces', Georgia, serif;
+      font-size: 1.15rem;
+      font-weight: 500;
+      color: var(--ink);
+      letter-spacing: -0.01em;
+    }
+
+    .topnav {
+      display: flex;
       flex-wrap: wrap;
-      gap: 2.25rem;
+      gap: 1.35rem;
+      font-size: 0.9rem;
     }
 
-    .inst-bar img {
-      max-height: 46px;
-      max-width: 135px;
-      object-fit: contain;
-      opacity: 0.9;
-      transition: opacity 0.2s ease;
+    .topnav a {
+      color: var(--ink-soft);
     }
 
-    .inst-bar img:hover {
-      opacity: 1;
+    .topnav a:hover {
+      color: var(--ink);
+      text-decoration: none;
     }
 
-    /* Hero / Header */
-    header {
-      text-align: center;
-      padding: 2.25rem 0 2.75rem;
-      border-bottom: 1px solid var(--border);
+    /* Layout shell */
+    .wrap {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 1.5rem;
     }
 
-    .venue-wrap {
+    /* Hero split */
+    .hero {
+      padding: 3.5rem 0 3rem;
+      border-bottom: 1px solid var(--line);
+      display: grid;
+      grid-template-columns: 1.35fr 0.65fr;
+      gap: 2.5rem;
+      align-items: start;
+    }
+
+    .eyebrow {
       display: inline-flex;
       align-items: center;
-      gap: 0.75rem;
-      margin-bottom: 1.25rem;
-      padding: 0.35rem 0.9rem;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 999px;
-      font-size: 0.85rem;
-      font-weight: 500;
-      color: var(--muted);
-      letter-spacing: 0.02em;
+      gap: 0.6rem;
+      font-size: 0.82rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 1rem;
     }
 
-    .venue-wrap img {
-      height: 22px;
+    .eyebrow img {
+      height: 20px;
       width: auto;
-      display: block;
+      background: #fff;
+      padding: 2px 6px;
+      border-radius: 3px;
     }
 
-    h1.paper-title {
-      font-family: 'Newsreader', Georgia, serif;
-      font-size: clamp(2rem, 4.2vw, 2.85rem);
+    h1 {
+      font-family: 'Fraunces', Georgia, serif;
+      font-size: clamp(2.1rem, 4vw, 3.1rem);
       font-weight: 500;
-      line-height: 1.18;
-      letter-spacing: -0.015em;
-      margin: 0 auto 1.35rem;
-      max-width: 820px;
-      color: var(--ink);
+      line-height: 1.12;
+      letter-spacing: -0.02em;
+      margin: 0 0 1.25rem;
     }
 
     .authors {
-      font-size: 1.05rem;
-      line-height: 1.6;
-      margin-bottom: 0.55rem;
+      font-size: 1rem;
       color: var(--ink);
+      margin-bottom: 0.5rem;
     }
 
     .authors a {
       color: var(--ink);
-      font-weight: 500;
-      border-bottom: 1px solid transparent;
+      border-bottom: 1px solid rgba(231, 236, 240, 0.25);
     }
 
     .authors a:hover {
@@ -162,491 +171,452 @@
       text-decoration: none;
     }
 
-    .authors sup {
-      color: var(--muted);
-      font-size: 0.72em;
-      margin-left: 1px;
-    }
-
-    .affiliations {
-      font-size: 0.9rem;
-      color: var(--muted);
+    .affils {
+      font-size: 0.88rem;
+      color: var(--ink-soft);
       margin-bottom: 1.75rem;
     }
 
-    .affiliations span {
-      margin: 0 0.55rem;
-      white-space: nowrap;
-    }
-
-    /* Action buttons */
-    .links {
+    .action-row {
       display: flex;
       flex-wrap: wrap;
-      justify-content: center;
-      gap: 0.6rem;
+      gap: 0.55rem;
     }
 
-    .btn {
+    .chip {
       display: inline-flex;
       align-items: center;
       gap: 0.45rem;
-      padding: 0.5rem 1rem;
-      border-radius: 6px;
+      padding: 0.52rem 0.9rem;
+      border-radius: 4px;
       font-size: 0.88rem;
       font-weight: 500;
-      background-color: var(--surface);
       color: var(--ink);
-      border: 1px solid var(--border);
-      transition: all 0.15s ease;
+      background: var(--bg-elev);
+      border: 1px solid var(--line);
     }
 
-    .btn:hover {
-      background-color: #F3EFEA;
-      border-color: #CFC7BC;
-      color: var(--ink);
-      text-decoration: none;
-      transform: translateY(-1px);
-    }
-
-    .btn-primary {
-      background-color: var(--ink);
-      color: #FFFFFF;
-      border-color: var(--ink);
-    }
-
-    .btn-primary:hover {
-      background-color: var(--accent);
+    .chip:hover {
       border-color: var(--accent);
-      color: #FFFFFF;
-    }
-
-    .btn i {
-      font-size: 0.95em;
-    }
-
-    /* Main Sections */
-    main section {
-      padding: 3rem 0;
-      border-bottom: 1px solid var(--border);
-    }
-
-    main section:last-of-type {
-      border-bottom: none;
-    }
-
-    h2.section-title {
-      font-family: 'Newsreader', Georgia, serif;
-      font-size: 1.8rem;
-      font-weight: 500;
-      letter-spacing: -0.01em;
-      margin: 0 0 1.25rem;
-      color: var(--ink);
-      text-align: center;
-    }
-
-    /* Key highlight stats under abstract */
-    .stats-row {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 1rem;
-      margin-top: 1.75rem;
-    }
-
-    .stat-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 1rem 1.25rem;
-      text-align: center;
-    }
-
-    .stat-value {
-      font-family: 'Newsreader', Georgia, serif;
-      font-size: 1.85rem;
-      font-weight: 600;
       color: var(--accent);
-      line-height: 1.1;
+      text-decoration: none;
     }
 
-    .stat-label {
+    .chip.solid {
+      background: var(--accent);
+      color: var(--accent-ink);
+      border-color: var(--accent);
+    }
+
+    .chip.solid:hover {
+      opacity: 0.92;
+      color: var(--accent-ink);
+    }
+
+    /* Sidebar institution panel */
+    .inst-panel {
+      background: var(--bg-elev);
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      padding: 1.25rem;
+    }
+
+    .inst-label {
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--ink-soft);
+      margin-bottom: 1rem;
+    }
+
+    .inst-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.85rem;
+    }
+
+    .inst-cell {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #F4F6F7;
+      border-radius: 4px;
+      padding: 0.7rem;
+      min-height: 62px;
+    }
+
+    .inst-cell img {
+      max-height: 36px;
+      max-width: 100%;
+      object-fit: contain;
+    }
+
+    /* Sections */
+    section.block {
+      padding: 3.25rem 0;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .sec-head {
+      display: flex;
+      align-items: baseline;
+      gap: 1rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .sec-num {
+      font-family: 'IBM Plex Mono', monospace;
       font-size: 0.85rem;
-      color: var(--muted);
-      margin-top: 0.3rem;
+      color: var(--accent);
     }
 
-    .abstract-text p {
+    h2 {
+      font-family: 'Fraunces', Georgia, serif;
+      font-size: 1.75rem;
+      font-weight: 500;
+      margin: 0;
+      letter-spacing: -0.01em;
+    }
+
+    .prose {
+      max-width: 74ch;
+      color: #D3DCE3;
+    }
+
+    .prose p {
       margin: 0 0 1rem;
-      text-align: justify;
-      color: #2E2B28;
     }
 
-    .abstract-text p:last-child {
+    .prose p:last-child {
       margin-bottom: 0;
     }
 
     /* Video */
-    .video-frame {
+    .video-box {
       position: relative;
-      width: 100%;
       padding-bottom: 56.25%;
       height: 0;
+      border-radius: 6px;
       overflow: hidden;
-      border-radius: 10px;
-      border: 1px solid var(--border);
+      border: 1px solid var(--line);
       background: #000;
-      box-shadow: 0 4px 20px rgba(31, 29, 27, 0.06);
     }
 
-    .video-frame iframe {
+    .video-box iframe {
       position: absolute;
-      top: 0;
-      left: 0;
+      inset: 0;
       width: 100%;
       height: 100%;
       border: 0;
     }
 
     /* Figures */
-    .figure-card {
+    figure {
       margin: 0;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 1.25rem;
-      box-shadow: 0 2px 12px rgba(31, 29, 27, 0.03);
     }
 
-    .figure-card img {
+    .frame {
+      background: var(--bg-elev);
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      padding: 1.15rem;
+    }
+
+    .frame img {
       display: block;
       width: 100%;
       height: auto;
       margin: 0 auto;
-      border-radius: 4px;
+      border-radius: 3px;
+    }
+
+    .frame.results-frame img {
+      max-width: 780px;
     }
 
     figcaption {
-      margin-top: 1rem;
+      margin-top: 0.95rem;
       font-size: 0.92rem;
-      line-height: 1.58;
-      color: var(--muted);
-      text-align: justify;
+      color: var(--ink-soft);
+      line-height: 1.6;
     }
 
-    figcaption.center {
-      text-align: center;
-    }
-
-    /* Dataset 3-column grid */
-    .dataset-grid {
+    /* Dataset strip */
+    .triptych {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
-      gap: 1.15rem;
+      gap: 1rem;
     }
 
-    .dataset-item {
-      margin: 0;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 10px;
+    .triptych .frame {
       padding: 0.85rem;
-      text-align: center;
     }
 
-    .dataset-item img {
-      width: 100%;
-      height: 240px;
+    .triptych img {
+      height: 250px;
       object-fit: contain;
-      display: block;
     }
 
-    .dataset-item figcaption {
+    .triptych figcaption {
       margin-top: 0.65rem;
       text-align: center;
-      font-size: 0.88rem;
-      font-weight: 500;
       color: var(--ink);
-    }
-
-    /* Results image constraint */
-    .results-card img {
-      max-width: 740px;
+      font-weight: 500;
+      font-size: 0.9rem;
     }
 
     /* BibTeX */
-    .bibtex-box {
+    .bib-wrap {
       position: relative;
-      background: var(--code-bg);
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 1.25rem 1.35rem;
+      background: var(--mono-bg);
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      padding: 1.25rem 1.4rem;
       overflow-x: auto;
     }
 
-    .bibtex-box pre {
+    .bib-wrap pre {
       margin: 0;
-      font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
-      font-size: 0.82rem;
-      line-height: 1.6;
-      color: var(--ink);
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 0.84rem;
+      line-height: 1.65;
+      color: #D8E2E8;
     }
 
-    .copy-btn {
+    .copy-bib {
       position: absolute;
-      top: 0.7rem;
-      right: 0.7rem;
-      display: inline-flex;
-      align-items: center;
-      gap: 0.35rem;
-      padding: 0.3rem 0.65rem;
-      font-size: 0.75rem;
-      font-family: 'Inter', sans-serif;
-      font-weight: 500;
-      color: var(--muted);
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 5px;
+      top: 0.75rem;
+      right: 0.75rem;
+      background: var(--bg-elev);
+      color: var(--ink);
+      border: 1px solid var(--line);
+      border-radius: 4px;
+      padding: 0.35rem 0.7rem;
+      font-size: 0.78rem;
+      font-family: inherit;
       cursor: pointer;
-      transition: all 0.15s ease;
     }
 
-    .copy-btn:hover {
-      color: var(--ink);
-      border-color: #CFC7BC;
+    .copy-bib:hover {
+      border-color: var(--accent);
+      color: var(--accent);
     }
 
     /* Footer */
     footer {
-      text-align: center;
-      padding: 2rem 1.5rem 3rem;
-      border-top: 1px solid var(--border);
-      color: var(--muted);
+      padding: 2.25rem 0 3rem;
+      color: var(--ink-soft);
       font-size: 0.88rem;
     }
 
-    .footer-icons {
+    .footer-inner {
       display: flex;
-      justify-content: center;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .footer-links {
+      display: flex;
       gap: 1.25rem;
-      margin-bottom: 0.85rem;
     }
 
-    .footer-icons a {
-      color: var(--muted);
-      font-size: 1.15rem;
+    .footer-links a {
+      color: var(--ink-soft);
     }
 
-    .footer-icons a:hover {
+    .footer-links a:hover {
       color: var(--accent);
       text-decoration: none;
     }
 
-    /* Responsive */
-    @media (max-width: 720px) {
-      .dataset-grid {
+    @media (max-width: 880px) {
+      .hero {
         grid-template-columns: 1fr;
       }
-      .dataset-item img {
-        height: 220px;
-      }
-      .stats-row {
+      .triptych {
         grid-template-columns: 1fr;
       }
-      .affiliations span {
-        display: block;
-        margin: 0.15rem 0;
-      }
-      .inst-bar {
-        gap: 1.35rem;
-      }
-      .inst-bar img {
-        max-height: 36px;
-      }
-      .abstract-text p,
-      figcaption {
-        text-align: left;
+      .topnav {
+        display: none;
       }
     }
   </style>
 </head>
 <body>
 
-  <!-- Institution Logos -->
-  <div class="inst-bar">
-    <a href="https://pavis.iit.it/" target="_blank" rel="noopener">
-      <img src="static/images/iit_pavis.png" alt="IIT PAVIS">
-    </a>
-    <a href="https://unige.it/" target="_blank" rel="noopener">
-      <img src="static/images/unige.png" alt="University of Genoa">
-    </a>
-    <a href="https://www.durham.ac.uk/" target="_blank" rel="noopener">
-      <img src="static/images/durham.png" alt="Durham University">
-    </a>
-    <a href="https://www.repairproject.eu/" target="_blank" rel="noopener">
-      <img src="static/images/logo-repair.png" alt="RePAIR Project">
-    </a>
-  </div>
-
-  <!-- Header -->
-  <header>
-    <div class="container">
-      <a href="https://iccv.thecvf.com/Conferences/2025" target="_blank" rel="noopener" class="venue-wrap" style="text-decoration: none;">
-        <img src="https://raw.githubusercontent.com/adeeislam/ReassembleNet/main/docs/ICCV-2025-Logo-Color.png" alt="ICCV 2025">
-        <span>ICCV 2025</span>
-      </a>
-
-      <h1 class="paper-title">
-        ReassembleNet: Learnable Keypoints and Diffusion for 2D Fresco Reconstruction
-      </h1>
-
-      <div class="authors">
-        <a href="https://scholar.google.com/citations?user=0br9IikAAAAJ&hl=en" target="_blank" rel="noopener">Adeela Islam</a><sup>1,2</sup>,&ensp;
-        <a href="https://scholar.google.com/citations?user=2O-BN9YAAAAJ&hl=it" target="_blank" rel="noopener">Stefano Fiorini</a><sup>1</sup>,&ensp;
-        <a href="https://scholar.google.com/citations?hl=en&user=VbRT0CwAAAAJ&view_op=list_works&sortby=pubdate" target="_blank" rel="noopener">Stuart James</a><sup>3</sup>,&ensp;
-        <a href="https://scholar.google.com/citations?user=lPV9rbkAAAAJ&hl=en" target="_blank" rel="noopener">Pietro Morerio</a><sup>1</sup>,&ensp;
-        <a href="https://scholar.google.com/citations?user=LUzvbGIAAAAJ&hl=en&oi=ao" target="_blank" rel="noopener">Alessio Del Bue</a><sup>1</sup>
-      </div>
-
-      <div class="affiliations">
-        <span><sup>1</sup>Istituto Italiano di Tecnologia (IIT), Genoa, Italy</span>
-        <span><sup>2</sup>Universit&agrave; degli Studi di Genova, Italy</span>
-        <span><sup>3</sup>Durham University, UK</span>
-      </div>
-
-      <div class="links">
-        <a href="https://arxiv.org/pdf/2505.21117" target="_blank" rel="noopener" class="btn btn-primary">
-          <i class="fas fa-file-pdf"></i>
-          <span>Paper</span>
-        </a>
-        <a href="https://arxiv.org/abs/2505.21117" target="_blank" rel="noopener" class="btn">
-          <i class="ai ai-arxiv"></i>
-          <span>arXiv</span>
-        </a>
-        <a href="https://youtu.be/cmmKuJalGWs" target="_blank" rel="noopener" class="btn">
-          <i class="fab fa-youtube"></i>
-          <span>Video</span>
-        </a>
-        <a href="https://github.com/adeeislam/ReassembleNet" target="_blank" rel="noopener" class="btn">
-          <i class="fab fa-github"></i>
-          <span>Code</span>
-        </a>
-        <a href="https://huggingface.co/adeeislam/ReassembleNet" target="_blank" rel="noopener" class="btn">
-          <i class="fas fa-cube"></i>
-          <span>Models</span>
-        </a>
-        <a href="https://huggingface.co/datasets/adeeislam/ReassembleNet-data" target="_blank" rel="noopener" class="btn">
-          <i class="fas fa-database"></i>
-          <span>Data</span>
-        </a>
-        <a href="https://repairproject.github.io/RePAIR_dataset/" target="_blank" rel="noopener" class="btn">
-          <i class="far fa-images"></i>
-          <span>RePAIR Benchmark</span>
-        </a>
+  <nav class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="#">ReassembleNet</a>
+      <div class="topnav">
+        <a href="#abstract">Abstract</a>
+        <a href="#video">Video</a>
+        <a href="#method">Method</a>
+        <a href="#data">Dataset</a>
+        <a href="#results">Results</a>
+        <a href="#citation">BibTeX</a>
       </div>
     </div>
-  </header>
+  </nav>
 
-  <main>
-    <!-- Abstract -->
-    <section id="abstract">
-      <div class="container-narrow">
-        <h2 class="section-title">Abstract</h2>
-        <div class="abstract-text">
+  <div class="wrap">
+    <header class="hero">
+      <div>
+        <div class="eyebrow">
+          <a href="https://iccv.thecvf.com/Conferences/2025" target="_blank" rel="noopener">
+            <img src="https://raw.githubusercontent.com/adeeislam/ReassembleNet/main/docs/ICCV-2025-Logo-Color.png" alt="ICCV 2025">
+          </a>
+          <span>ICCV 2025</span>
+        </div>
+
+        <h1>ReassembleNet: Learnable Keypoints and Diffusion for 2D Fresco Reconstruction</h1>
+
+        <div class="authors">
+          <a href="https://scholar.google.com/citations?user=0br9IikAAAAJ&hl=en" target="_blank" rel="noopener">Adeela Islam</a><sup>1,2</sup>,
+          <a href="https://scholar.google.com/citations?user=2O-BN9YAAAAJ&hl=it" target="_blank" rel="noopener">Stefano Fiorini</a><sup>1</sup>,
+          <a href="https://scholar.google.com/citations?hl=en&user=VbRT0CwAAAAJ&view_op=list_works&sortby=pubdate" target="_blank" rel="noopener">Stuart James</a><sup>3</sup>,
+          <a href="https://scholar.google.com/citations?user=lPV9rbkAAAAJ&hl=en" target="_blank" rel="noopener">Pietro Morerio</a><sup>1</sup>,
+          <a href="https://scholar.google.com/citations?user=LUzvbGIAAAAJ&hl=en&oi=ao" target="_blank" rel="noopener">Alessio Del Bue</a><sup>1</sup>
+        </div>
+
+        <div class="affils">
+          <sup>1</sup>Istituto Italiano di Tecnologia (IIT), Genoa &middot;
+          <sup>2</sup>Universit&agrave; degli Studi di Genova &middot;
+          <sup>3</sup>Durham University
+        </div>
+
+        <div class="action-row">
+          <a href="https://arxiv.org/pdf/2505.21117" target="_blank" rel="noopener" class="chip solid">
+            <i class="fas fa-file-pdf"></i> Paper
+          </a>
+          <a href="https://arxiv.org/abs/2505.21117" target="_blank" rel="noopener" class="chip">
+            <i class="ai ai-arxiv"></i> arXiv
+          </a>
+          <a href="https://youtu.be/cmmKuJalGWs" target="_blank" rel="noopener" class="chip">
+            <i class="fab fa-youtube"></i> Video
+          </a>
+          <a href="https://github.com/adeeislam/ReassembleNet" target="_blank" rel="noopener" class="chip">
+            <i class="fab fa-github"></i> Code
+          </a>
+          <a href="https://huggingface.co/adeeislam/ReassembleNet" target="_blank" rel="noopener" class="chip">
+            <i class="fas fa-cube"></i> Models
+          </a>
+          <a href="https://huggingface.co/datasets/adeeislam/ReassembleNet-data" target="_blank" rel="noopener" class="chip">
+            <i class="fas fa-database"></i> Data (RePAIR &amp; Semi-Synthetic)
+          </a>
+          <a href="https://repairproject.github.io/RePAIR_dataset/" target="_blank" rel="noopener" class="chip">
+            <i class="far fa-images"></i> RePAIR Benchmark
+          </a>
+        </div>
+      </div>
+
+      <aside class="inst-panel" aria-label="Affiliations and Partners">
+        <div class="inst-label">Affiliations &amp; Project</div>
+        <div class="inst-grid">
+          <a class="inst-cell" href="https://pavis.iit.it/" target="_blank" rel="noopener">
+            <img src="static/images/iit_pavis.png" alt="IIT PAVIS">
+          </a>
+          <a class="inst-cell" href="https://unige.it/" target="_blank" rel="noopener">
+            <img src="static/images/unige.png" alt="University of Genoa">
+          </a>
+          <a class="inst-cell" href="https://www.durham.ac.uk/" target="_blank" rel="noopener">
+            <img src="static/images/durham.png" alt="Durham University">
+          </a>
+          <a class="inst-cell" href="https://www.repairproject.eu/" target="_blank" rel="noopener">
+            <img src="static/images/logo-repair.png" alt="RePAIR Project">
+          </a>
+        </div>
+      </aside>
+    </header>
+
+    <main>
+      <section class="block" id="abstract">
+        <div class="sec-head">
+          <span class="sec-num">01</span>
+          <h2>Abstract</h2>
+        </div>
+        <div class="prose">
           <p>
             The task of reassembly is a significant challenge across multiple domains, including archaeology, genomics, and molecular docking, requiring the precise placement and orientation of elements to reconstruct an original structure.
           </p>
           <p>
-            In this work, we address key limitations in state-of-the-art Deep Learning methods for reassembly, namely (i) scalability; (ii) multimodality; and (iii) real-world applicability&mdash;beyond square or simple geometric shapes, handling realistic and complex erosion, and other real-world problems. We propose <strong>ReassembleNet</strong>, a method that reduces complexity by representing each input piece as a set of contour keypoints and learning to select the most informative ones via Graph Neural Network pooling-inspired techniques.
+            In this work, we address key limitations in state-of-the-art Deep Learning methods for reassembly, namely i) scalability; ii) multimodality; and iii) real-world applicability: beyond square or simple geometric shapes, realistic and complex erosion, or other real-world problems. We propose ReassembleNet, a method that reduces complexity by representing each input piece as a set of contour keypoints and learning to select the most informative ones by Graph Neural Networks pooling inspired techniques.
           </p>
           <p>
-            ReassembleNet effectively lowers computational complexity while enabling the integration of features from multiple modalities, including both geometric and texture data. Further enhanced through pretraining on a semi-synthetic dataset, we apply diffusion-based pose estimation to recover the original structure. We improve on prior methods by <strong>57%</strong> and <strong>87%</strong> for RMSE Rotation and Translation, respectively.
+            ReassembleNet effectively lowers computational complexity while enabling the integration of features from multiple modalities, including both geometric and texture data. Further enhanced through pretraining on a semi-synthetic dataset, we then apply diffusion-based pose estimation to recover the original structure.
           </p>
         </div>
+      </section>
 
-        <div class="stats-row">
-          <div class="stat-card">
-            <div class="stat-value">57%</div>
-            <div class="stat-label">Lower Rotation RMSE vs. prior methods</div>
-          </div>
-          <div class="stat-card">
-            <div class="stat-value">87%</div>
-            <div class="stat-label">Lower Translation RMSE vs. prior methods</div>
-          </div>
+      <section class="block" id="video">
+        <div class="sec-head">
+          <span class="sec-num">02</span>
+          <h2>Video</h2>
         </div>
-      </div>
-    </section>
-
-    <!-- Video -->
-    <section id="video">
-      <div class="container">
-        <h2 class="section-title">Video</h2>
-        <div class="video-frame">
+        <div class="video-box">
           <iframe src="https://www.youtube.com/embed/cmmKuJalGWs"
                   title="ReassembleNet Video"
-                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                  allowfullscreen>
-          </iframe>
+                  allow="autoplay; encrypted-media"
+                  allowfullscreen></iframe>
         </div>
-      </div>
-    </section>
+      </section>
 
-    <!-- Method -->
-    <section id="method">
-      <div class="container">
-        <h2 class="section-title">Method</h2>
-        <figure class="figure-card">
-          <img src="static/images/method.png" alt="ReassembleNet framework diagram">
+      <section class="block" id="method">
+        <div class="sec-head">
+          <span class="sec-num">03</span>
+          <h2>Method</h2>
+        </div>
+        <figure class="frame">
+          <img src="static/images/method.png" alt="Method diagram">
           <figcaption>
-            <strong>Framework overview.</strong> We extract keypoints from the input pieces, followed by computing global and local texture features alongside geometric features. Using the geometric features and keypoint coordinates, we select the most relevant <em>k</em> keypoints. To model the reassembly process, we employ a Diffusion Probabilistic Model, formulating a Markov chain that gradually injects noise into the keypoints&rsquo; positions and orientations. At timestep <em>t = 0</em>, the pieces are correctly aligned, whereas at timestep <em>t = T</em>, their keypoints are randomly translated and rotated (for visualization, we compute the average translation and rotation of keypoints within each piece at each step). At each timestep <em>t</em>, our attention module processes the keypoints&mdash;incorporating their coordinates, orientations, and extracted features&mdash;to predict a less noisy version of their positions and orientations, iteratively refining them toward the correct configuration.
+            Framework of our proposed method. We begin by extracting keypoints from the input pieces, followed by computing global and local texture features alongside geometric features. Using the geometric features and keypoint coordinates, we then select the most relevant <em>k</em> keypoints. To model the reassembly process, we employ a Diffusion Probabilistic Model, formulating a Markov chain that gradually injects noise into the keypoints&rsquo; positions and orientations. At timestep <em>t = 0</em>, the pieces are correctly aligned, whereas at timestep <em>t = T</em>, their keypoints are randomly translated and rotated (note that for visualization purposes, we compute the average translation and rotation of keypoints within each piece at every step in the chain). At each timestep <em>t</em>, our attention module processes the keypoints&mdash;incorporating their coordinates, orientations, and extracted features&mdash;to predict a less noisy version of their positions and orientations, iteratively refining them toward the correct configuration.
           </figcaption>
         </figure>
-      </div>
-    </section>
+      </section>
 
-    <!-- Semi-Synthetic Dataset -->
-    <section id="dataset">
-      <div class="container">
-        <h2 class="section-title">Semi-Synthetic Dataset</h2>
-        <div class="dataset-grid">
-          <figure class="dataset-item">
-            <img src="static/images/repair.png" alt="RePAIR dataset example">
+      <section class="block" id="data">
+        <div class="sec-head">
+          <span class="sec-num">04</span>
+          <h2>Semi-Synthetic Dataset</h2>
+        </div>
+        <div class="triptych">
+          <figure class="frame">
+            <img src="static/images/repair.png" alt="RePAIR">
             <figcaption>RePAIR</figcaption>
           </figure>
-          <figure class="dataset-item">
-            <img src="static/images/syn2.jpg" alt="Semi-synthetic example 1">
+          <figure class="frame">
+            <img src="static/images/syn2.jpg" alt="Semi-synthetic 1">
             <figcaption>Semi-synthetic</figcaption>
           </figure>
-          <figure class="dataset-item">
-            <img src="static/images/syn.jpg" alt="Semi-synthetic example 2">
+          <figure class="frame">
+            <img src="static/images/syn.jpg" alt="Semi-synthetic 2">
             <figcaption>Semi-synthetic</figcaption>
           </figure>
         </div>
-      </div>
-    </section>
+      </section>
 
-    <!-- Results -->
-    <section id="results">
-      <div class="container">
-        <h2 class="section-title">Results</h2>
-        <figure class="figure-card results-card">
-          <img src="static/images/tab.png" alt="Quantitative results table on RePAIR dataset">
-          <figcaption class="center">
+      <section class="block" id="results">
+        <div class="sec-head">
+          <span class="sec-num">05</span>
+          <h2>Results</h2>
+        </div>
+        <figure class="frame results-frame">
+          <img src="static/images/tab.png" alt="Results Table">
+          <figcaption>
             Results on the RePAIR dataset using <em>Q<sub>pos</sub></em> for ground-truth overlap and Root Mean Square Error (RMSE) for rotation (<em>&#x211C;&deg;</em>) and translation (<em>&#x1E6C;<sub>mm</sub></em>).
           </figcaption>
         </figure>
-      </div>
-    </section>
+      </section>
 
-    <!-- BibTeX -->
-    <section id="bibtex">
-      <div class="container-narrow">
-        <h2 class="section-title">Citation</h2>
-        <div class="bibtex-box">
-          <button class="copy-btn" onclick="copyBibtex(this)" aria-label="Copy BibTeX">
-            <i class="far fa-copy"></i>
-            <span>Copy</span>
-          </button>
-          <pre><code id="bibtex-code">@inproceedings{islam2025reassemblenet,
+      <section class="block" id="citation">
+        <div class="sec-head">
+          <span class="sec-num">06</span>
+          <h2>BibTeX</h2>
+        </div>
+        <div class="bib-wrap">
+          <button class="copy-bib" type="button" onclick="copyBib(this)">Copy</button>
+          <pre><code id="bib-text">@inproceedings{islam2025reassemblenet,
   title={Reassemblenet: Learnable keypoints and diffusion for 2d fresco reconstruction},
   author={Islam, Adeela and Fiorini, Stefano and James, Stuart and Morerio, Pietro and Del Bue, Alessio},
   booktitle={2025 IEEE/CVF International Conference on Computer Vision (ICCV)},
@@ -655,40 +625,28 @@
   organization={IEEE}
 }</code></pre>
         </div>
-      </div>
-    </section>
-  </main>
+      </section>
+    </main>
 
-  <footer>
-    <div class="footer-icons">
-      <a href="https://arxiv.org/pdf/2505.21117" target="_blank" rel="noopener" aria-label="Paper PDF">
-        <i class="fas fa-file-pdf"></i>
-      </a>
-      <a href="https://github.com/adeeislam/ReassembleNet" target="_blank" rel="noopener" aria-label="GitHub Repository">
-        <i class="fab fa-github"></i>
-      </a>
-      <a href="https://huggingface.co/adeeislam/ReassembleNet" target="_blank" rel="noopener" aria-label="Hugging Face Models">
-        <i class="fas fa-cube"></i>
-      </a>
-    </div>
-    <div>ReassembleNet &middot; ICCV 2025</div>
-  </footer>
+    <footer>
+      <div class="footer-inner">
+        <div>ReassembleNet &middot; ICCV 2025</div>
+        <div class="footer-links">
+          <a href="https://arxiv.org/pdf/2505.21117" target="_blank" rel="noopener"><i class="fas fa-file-pdf"></i> Paper</a>
+          <a href="https://github.com/adeeislam/ReassembleNet" target="_blank" rel="noopener"><i class="fab fa-github"></i> Code</a>
+        </div>
+      </div>
+    </footer>
+  </div>
 
   <script>
-    function copyBibtex(btn) {
-      const code = document.getElementById('bibtex-code').innerText;
-      navigator.clipboard.writeText(code).then(() => {
-        const label = btn.querySelector('span');
-        const icon = btn.querySelector('i');
-        label.textContent = 'Copied';
-        icon.className = 'fas fa-check';
-        setTimeout(() => {
-          label.textContent = 'Copy';
-          icon.className = 'far fa-copy';
-        }, 1800);
+    function copyBib(btn) {
+      const text = document.getElementById('bib-text').innerText;
+      navigator.clipboard.writeText(text).then(() => {
+        btn.textContent = 'Copied';
+        setTimeout(() => { btn.textContent = 'Copy'; }, 1600);
       });
     }
   </script>
-
 </body>
 </html>
