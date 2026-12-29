@@ -21,20 +21,24 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,400&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,400&family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;1,9..144,400&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
 
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/jpswalsh/academicons@1/css/academicons.min.css">
 
   <style>
     :root {
-      --bg: #FFFFFF;
-      --paper: #F7F8FA;
-      --ink: #181B20;
-      --muted: #5C6470;
-      --rule: #E6E9EE;
-      --accent: #2C4C6B;
-      --accent-hover: #1E364D;
+      --bg: #FFFDFA;
+      --surface: #F7F3EC;
+      --surface-alt: #EFF4F3;
+      --ink: #22201E;
+      --muted: #655F59;
+      --rule: #E7E0D6;
+      --primary: #B54A32;       /* terracotta */
+      --primary-dark: #933824;
+      --secondary: #2D6A62;     /* verdigris / fresco green */
+      --secondary-soft: #E5EFED;
+      --ochre: #C9903B;
     }
 
     * {
@@ -49,42 +53,72 @@
       margin: 0;
       background: var(--bg);
       color: var(--ink);
-      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-family: 'DM Sans', -apple-system, BlinkMacSystemFont, sans-serif;
       font-size: 16px;
-      line-height: 1.68;
+      line-height: 1.7;
       -webkit-font-smoothing: antialiased;
     }
 
     a {
-      color: var(--accent);
+      color: var(--primary);
       text-decoration: none;
+      transition: color 0.15s ease;
     }
 
     a:hover {
-      color: var(--accent-hover);
+      color: var(--primary-dark);
       text-decoration: underline;
     }
 
     .shell {
-      max-width: 1020px;
+      max-width: 1040px;
       margin: 0 auto;
       padding: 0 2rem;
     }
 
-    /* Top navigation */
-    .site-nav {
-      border-bottom: 1px solid var(--rule);
-      background: rgba(255, 255, 255, 0.94);
+    /* Sticky Header (Accent stripe + pinned logos + nav) */
+    .sticky-header {
       position: sticky;
       top: 0;
-      z-index: 20;
+      z-index: 30;
+      background: rgba(255, 253, 250, 0.94);
       backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--rule);
+    }
+
+    .accent-stripe {
+      height: 4px;
+      background: linear-gradient(90deg, var(--primary) 0%, var(--ochre) 50%, var(--secondary) 100%);
+    }
+
+    .pinned-logos {
+      border-bottom: 1px solid rgba(231, 224, 214, 0.7);
+      padding: 0.5rem 2rem;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 2.25rem;
+    }
+
+    .pinned-logos img {
+      max-height: 30px;
+      max-width: 110px;
+      object-fit: contain;
+      opacity: 0.88;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+      display: block;
+    }
+
+    .pinned-logos img:hover {
+      opacity: 1;
+      transform: translateY(-1px);
     }
 
     .nav-inner {
-      max-width: 1020px;
+      max-width: 1040px;
       margin: 0 auto;
-      padding: 0.9rem 2rem;
+      padding: 0.7rem 2rem;
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -92,22 +126,33 @@
     }
 
     .nav-brand {
-      font-family: 'Cormorant Garamond', Georgia, serif;
-      font-size: 1.35rem;
+      font-family: 'Fraunces', Georgia, serif;
+      font-size: 1.2rem;
       font-weight: 600;
       color: var(--ink);
-      letter-spacing: 0.01em;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .nav-brand::before {
+      content: "";
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: var(--primary);
+      display: inline-block;
     }
 
     .nav-brand:hover {
-      color: var(--accent);
+      color: var(--primary);
       text-decoration: none;
     }
 
     .nav-links {
       display: flex;
-      gap: 1.6rem;
-      font-size: 0.875rem;
+      gap: 1.5rem;
+      font-size: 0.88rem;
     }
 
     .nav-links a {
@@ -116,47 +161,65 @@
     }
 
     .nav-links a:hover {
-      color: var(--ink);
+      color: var(--primary);
       text-decoration: none;
     }
 
     /* Hero */
+    .hero-band {
+      background:
+        radial-gradient(circle at 12% 18%, rgba(201, 144, 59, 0.10), transparent 42%),
+        radial-gradient(circle at 88% 22%, rgba(45, 106, 98, 0.10), transparent 44%),
+        linear-gradient(180deg, #FBF6EE 0%, var(--bg) 100%);
+      border-bottom: 1px solid var(--rule);
+    }
+
     .hero {
-      padding: 4.5rem 0 3.25rem;
+      padding: 4rem 0 3.5rem;
       text-align: center;
     }
 
-    .venue-tag {
+    .venue-pill {
       display: inline-flex;
       align-items: center;
       gap: 0.65rem;
-      margin-bottom: 1.75rem;
-      font-size: 0.82rem;
+      margin-bottom: 1.65rem;
+      padding: 0.35rem 0.95rem 0.35rem 0.55rem;
+      background: #FFFFFF;
+      border: 1px solid var(--rule);
+      border-radius: 999px;
+      box-shadow: 0 2px 10px rgba(34, 32, 30, 0.04);
+      font-size: 0.8rem;
       font-weight: 600;
-      letter-spacing: 0.1em;
+      letter-spacing: 0.08em;
       text-transform: uppercase;
-      color: var(--accent);
+      color: var(--secondary);
     }
 
-    .venue-tag img {
-      height: 28px;
+    .venue-pill:hover {
+      text-decoration: none;
+      border-color: var(--secondary);
+    }
+
+    .venue-pill img {
+      height: 24px;
       width: auto;
       display: block;
     }
 
     h1 {
-      font-family: 'Cormorant Garamond', Georgia, serif;
-      font-size: clamp(2.5rem, 5vw, 3.6rem);
+      font-family: 'Fraunces', Georgia, serif;
+      font-size: clamp(2.25rem, 4.4vw, 3.3rem);
       font-weight: 600;
-      line-height: 1.08;
-      letter-spacing: -0.01em;
-      max-width: 820px;
+      line-height: 1.12;
+      letter-spacing: -0.02em;
+      max-width: 840px;
       margin: 0 auto 1.6rem;
       color: var(--ink);
     }
 
     .authors {
-      font-size: 1.02rem;
+      font-size: 1.03rem;
       line-height: 1.65;
       color: var(--ink);
       max-width: 780px;
@@ -165,139 +228,147 @@
 
     .authors a {
       color: var(--ink);
-      border-bottom: 1px solid #CFD5DE;
+      font-weight: 500;
+      border-bottom: 1.5px solid rgba(181, 74, 50, 0.3);
       padding-bottom: 1px;
     }
 
     .authors a:hover {
-      color: var(--accent);
-      border-bottom-color: var(--accent);
+      color: var(--primary);
+      border-bottom-color: var(--primary);
       text-decoration: none;
     }
 
     .authors sup {
-      color: var(--muted);
+      color: var(--primary);
       font-size: 0.72em;
+      font-weight: 600;
       margin-left: 1px;
     }
 
     .affils {
       font-size: 0.88rem;
       color: var(--muted);
-      margin-bottom: 2.25rem;
+      margin-bottom: 2.2rem;
     }
 
     .affils span + span::before {
       content: "·";
       margin: 0 0.6rem;
-      color: #B8C0CC;
+      color: var(--ochre);
+      font-weight: 600;
     }
 
-    /* Pill / Button links */
+    /* Buttons */
     .actions {
       display: flex;
       flex-wrap: wrap;
       justify-content: center;
-      gap: 0.55rem;
-      margin-bottom: 3rem;
+      gap: 0.6rem;
     }
 
     .btn {
       display: inline-flex;
       align-items: center;
       gap: 0.45rem;
-      padding: 0.52rem 1.05rem;
-      font-size: 0.86rem;
+      padding: 0.56rem 1.12rem;
+      font-size: 0.87rem;
       font-weight: 500;
       border-radius: 999px;
-      border: 1px solid var(--rule);
-      background: var(--bg);
+      border: 1px solid #DDD4C7;
+      background: #FFFFFF;
       color: var(--ink);
-      transition: border-color 0.15s ease, color 0.15s ease, background 0.15s ease;
+      box-shadow: 0 1px 2px rgba(34, 32, 30, 0.03);
+      transition: all 0.16s ease;
     }
 
     .btn:hover {
-      border-color: var(--accent);
-      color: var(--accent);
+      border-color: var(--secondary);
+      color: var(--secondary);
+      background: var(--secondary-soft);
       text-decoration: none;
+      transform: translateY(-1px);
     }
 
     .btn-primary {
-      background: var(--accent);
-      border-color: var(--accent);
+      background: var(--primary);
+      border-color: var(--primary);
       color: #FFFFFF;
+      box-shadow: 0 3px 10px rgba(181, 74, 50, 0.22);
     }
 
     .btn-primary:hover {
-      background: var(--accent-hover);
-      border-color: var(--accent-hover);
+      background: var(--primary-dark);
+      border-color: var(--primary-dark);
       color: #FFFFFF;
     }
 
-    /* Institution strip */
-    .partners {
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 2.75rem;
-      padding-top: 2rem;
-      border-top: 1px solid var(--rule);
+    .btn-secondary {
+      background: var(--secondary);
+      border-color: var(--secondary);
+      color: #FFFFFF;
     }
 
-    .partners img {
-      max-height: 44px;
-      max-width: 135px;
-      object-fit: contain;
-      filter: grayscale(15%);
-      opacity: 0.88;
-      transition: opacity 0.2s ease, filter 0.2s ease;
+    .btn-secondary:hover {
+      background: #23534D;
+      border-color: #23534D;
+      color: #FFFFFF;
     }
 
-    .partners img:hover {
-      opacity: 1;
-      filter: grayscale(0%);
-    }
-
-    /* Editorial two-column section rhythm */
+    /* Two-column editorial sections */
     .section {
       padding: 3.75rem 0;
-      border-top: 1px solid var(--rule);
+      border-bottom: 1px solid var(--rule);
+      scroll-margin-top: 6.5rem;
+    }
+
+    .section:last-of-type {
+      border-bottom: none;
     }
 
     .section-grid {
       display: grid;
-      grid-template-columns: 200px 1fr;
+      grid-template-columns: 205px 1fr;
       gap: 2.5rem;
       align-items: start;
     }
 
     .section-label {
-      font-family: 'Cormorant Garamond', Georgia, serif;
-      font-size: 1.65rem;
+      font-family: 'Fraunces', Georgia, serif;
+      font-size: 1.6rem;
       font-weight: 600;
       color: var(--ink);
       margin: 0;
       line-height: 1.2;
       position: sticky;
-      top: 4.5rem;
+      top: 7.25rem;
     }
 
     .section-sub {
-      display: block;
-      font-family: 'Inter', sans-serif;
-      font-size: 0.78rem;
-      font-weight: 500;
-      letter-spacing: 0.06em;
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.76rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
       text-transform: uppercase;
-      color: var(--muted);
-      margin-top: 0.35rem;
+      color: var(--secondary);
+      margin-top: 0.4rem;
+    }
+
+    .section-sub::before {
+      content: "";
+      width: 14px;
+      height: 2px;
+      background: var(--ochre);
+      display: inline-block;
     }
 
     .prose p {
       margin: 0 0 1.05rem;
-      color: #2B3038;
-      max-width: 65ch;
+      color: #312E2B;
+      max-width: 66ch;
     }
 
     .prose p:last-child {
@@ -310,10 +381,11 @@
       width: 100%;
       padding-bottom: 56.25%;
       height: 0;
-      background: var(--paper);
+      background: #1C1A18;
       border: 1px solid var(--rule);
-      border-radius: 8px;
+      border-radius: 12px;
       overflow: hidden;
+      box-shadow: 0 8px 24px rgba(34, 32, 30, 0.08);
     }
 
     .video-wrap iframe {
@@ -330,10 +402,16 @@
     }
 
     .fig-box {
-      background: var(--paper);
+      background: var(--surface);
       border: 1px solid var(--rule);
-      border-radius: 8px;
+      border-radius: 12px;
       padding: 1.25rem;
+      box-shadow: 0 4px 16px rgba(34, 32, 30, 0.035);
+    }
+
+    .fig-box.alt {
+      background: var(--surface-alt);
+      border-color: #D7E2DF;
     }
 
     .fig-box img {
@@ -341,7 +419,8 @@
       width: 100%;
       height: auto;
       margin: 0 auto;
-      border-radius: 4px;
+      border-radius: 6px;
+      background: #FFFFFF;
     }
 
     .fig-box.narrow img {
@@ -349,8 +428,8 @@
     }
 
     figcaption {
-      margin-top: 0.9rem;
-      font-size: 0.9rem;
+      margin-top: 0.95rem;
+      font-size: 0.91rem;
       line-height: 1.62;
       color: var(--muted);
     }
@@ -359,14 +438,21 @@
     .gallery {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
-      gap: 1.25rem;
+      gap: 1.2rem;
     }
 
     .gallery figure {
-      background: var(--paper);
+      background: var(--surface);
       border: 1px solid var(--rule);
-      border-radius: 8px;
-      padding: 0.9rem;
+      border-radius: 12px;
+      padding: 0.85rem;
+      transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+    }
+
+    .gallery figure:hover {
+      transform: translateY(-2px);
+      border-color: var(--ochre);
+      box-shadow: 0 8px 20px rgba(34, 32, 30, 0.07);
     }
 
     .gallery img {
@@ -374,21 +460,25 @@
       height: 230px;
       object-fit: contain;
       display: block;
+      background: #FFFFFF;
+      border-radius: 6px;
+      padding: 0.35rem;
     }
 
     .gallery figcaption {
       margin-top: 0.65rem;
       text-align: center;
-      font-size: 0.85rem;
-      font-weight: 500;
+      font-size: 0.86rem;
+      font-weight: 600;
       color: var(--ink);
     }
 
     /* BibTeX */
     .bib {
       position: relative;
-      background: var(--paper);
+      background: var(--surface);
       border: 1px solid var(--rule);
+      border-left: 4px solid var(--secondary);
       border-radius: 8px;
       padding: 1.25rem 1.4rem;
       overflow-x: auto;
@@ -396,10 +486,10 @@
 
     .bib pre {
       margin: 0;
-      font-family: 'IBM Plex Mono', monospace;
+      font-family: 'JetBrains Mono', monospace;
       font-size: 0.82rem;
       line-height: 1.65;
-      color: #24292F;
+      color: #2B2825;
     }
 
     .copy-btn {
@@ -407,27 +497,30 @@
       top: 0.75rem;
       right: 0.75rem;
       background: #FFFFFF;
-      color: var(--ink);
-      border: 1px solid var(--rule);
+      color: var(--secondary);
+      border: 1px solid #C9D8D5;
       border-radius: 6px;
-      padding: 0.3rem 0.7rem;
+      padding: 0.3rem 0.75rem;
       font-size: 0.78rem;
       font-family: inherit;
-      font-weight: 500;
+      font-weight: 600;
       cursor: pointer;
+      transition: all 0.15s ease;
     }
 
     .copy-btn:hover {
-      border-color: var(--accent);
-      color: var(--accent);
+      background: var(--secondary);
+      border-color: var(--secondary);
+      color: #FFFFFF;
     }
 
     /* Footer */
     footer {
+      background: var(--surface);
       border-top: 1px solid var(--rule);
-      padding: 2.25rem 0 3.25rem;
+      padding: 2.25rem 0 2.75rem;
       color: var(--muted);
-      font-size: 0.86rem;
+      font-size: 0.88rem;
     }
 
     .footer-row {
@@ -438,6 +531,12 @@
       gap: 1rem;
     }
 
+    .footer-brand {
+      font-family: 'Fraunces', Georgia, serif;
+      font-weight: 600;
+      color: var(--ink);
+    }
+
     .footer-links {
       display: flex;
       gap: 1.4rem;
@@ -445,10 +544,11 @@
 
     .footer-links a {
       color: var(--muted);
+      font-weight: 500;
     }
 
     .footer-links a:hover {
-      color: var(--accent);
+      color: var(--primary);
       text-decoration: none;
     }
 
@@ -466,6 +566,13 @@
       .nav-links {
         display: none;
       }
+      .pinned-logos {
+        gap: 1.25rem;
+        padding: 0.45rem 1rem;
+      }
+      .pinned-logos img {
+        max-height: 24px;
+      }
       .affils span {
         display: block;
       }
@@ -481,8 +588,25 @@
 </head>
 <body>
 
-  <nav class="site-nav">
-    <div class="nav-inner">
+  <header class="sticky-header">
+    <div class="accent-stripe"></div>
+
+    <div class="pinned-logos">
+      <a href="https://pavis.iit.it/" target="_blank" rel="noopener">
+        <img src="static/images/iit_pavis.png" alt="IIT PAVIS">
+      </a>
+      <a href="https://unige.it/" target="_blank" rel="noopener">
+        <img src="static/images/unige.png" alt="University of Genoa">
+      </a>
+      <a href="https://www.durham.ac.uk/" target="_blank" rel="noopener">
+        <img src="static/images/durham.png" alt="Durham University">
+      </a>
+      <a href="https://www.repairproject.eu/" target="_blank" rel="noopener">
+        <img src="static/images/logo-repair.png" alt="RePAIR Project">
+      </a>
+    </div>
+
+    <nav class="nav-inner">
       <a class="nav-brand" href="#">ReassembleNet</a>
       <div class="nav-links">
         <a href="#abstract">Abstract</a>
@@ -492,74 +616,61 @@
         <a href="#results">Results</a>
         <a href="#bibtex">BibTeX</a>
       </div>
+    </nav>
+  </header>
+
+  <div class="hero-band">
+    <div class="shell">
+      <div class="hero">
+        <a href="https://iccv.thecvf.com/Conferences/2025" target="_blank" rel="noopener" class="venue-pill">
+          <img src="https://raw.githubusercontent.com/adeeislam/ReassembleNet/main/docs/ICCV-2025-Logo-Color.png" alt="ICCV 2025">
+          <span>ICCV 2025</span>
+        </a>
+
+        <h1>ReassembleNet: Learnable Keypoints and Diffusion for 2D Fresco Reconstruction</h1>
+
+        <div class="authors">
+          <a href="https://scholar.google.com/citations?user=0br9IikAAAAJ&hl=en" target="_blank" rel="noopener">Adeela Islam</a><sup>1,2</sup>,&ensp;
+          <a href="https://scholar.google.com/citations?user=2O-BN9YAAAAJ&hl=it" target="_blank" rel="noopener">Stefano Fiorini</a><sup>1</sup>,&ensp;
+          <a href="https://scholar.google.com/citations?hl=en&user=VbRT0CwAAAAJ&view_op=list_works&sortby=pubdate" target="_blank" rel="noopener">Stuart James</a><sup>3</sup>,&ensp;
+          <a href="https://scholar.google.com/citations?user=lPV9rbkAAAAJ&hl=en" target="_blank" rel="noopener">Pietro Morerio</a><sup>1</sup>,&ensp;
+          <a href="https://scholar.google.com/citations?user=LUzvbGIAAAAJ&hl=en&oi=ao" target="_blank" rel="noopener">Alessio Del Bue</a><sup>1</sup>
+        </div>
+
+        <div class="affils">
+          <span><sup>1</sup>Istituto Italiano di Tecnologia (IIT), Genoa</span>
+          <span><sup>2</sup>Universit&agrave; degli Studi di Genova</span>
+          <span><sup>3</sup>Durham University</span>
+        </div>
+
+        <div class="actions">
+          <a href="https://arxiv.org/pdf/2505.21117" target="_blank" rel="noopener" class="btn btn-primary">
+            <i class="fas fa-file-pdf"></i> Paper
+          </a>
+          <a href="https://github.com/adeeislam/ReassembleNet" target="_blank" rel="noopener" class="btn btn-secondary">
+            <i class="fab fa-github"></i> Code
+          </a>
+          <a href="https://arxiv.org/abs/2505.21117" target="_blank" rel="noopener" class="btn">
+            <i class="ai ai-arxiv"></i> arXiv
+          </a>
+          <a href="https://youtu.be/cmmKuJalGWs" target="_blank" rel="noopener" class="btn">
+            <i class="fab fa-youtube"></i> Video
+          </a>
+          <a href="https://huggingface.co/adeeislam/ReassembleNet" target="_blank" rel="noopener" class="btn">
+            <i class="fas fa-cube"></i> Models
+          </a>
+          <a href="https://huggingface.co/datasets/adeeislam/ReassembleNet-data" target="_blank" rel="noopener" class="btn">
+            <i class="fas fa-database"></i> Data (RePAIR &amp; Semi-Synthetic)
+          </a>
+          <a href="https://repairproject.github.io/RePAIR_dataset/" target="_blank" rel="noopener" class="btn">
+            <i class="far fa-images"></i> RePAIR Benchmark
+          </a>
+        </div>
+      </div>
     </div>
-  </nav>
+  </div>
 
   <div class="shell">
-    <header class="hero">
-      <div class="venue-tag">
-        <a href="https://iccv.thecvf.com/Conferences/2025" target="_blank" rel="noopener">
-          <img src="https://raw.githubusercontent.com/adeeislam/ReassembleNet/main/docs/ICCV-2025-Logo-Color.png" alt="ICCV 2025">
-        </a>
-        <span>ICCV 2025</span>
-      </div>
-
-      <h1>ReassembleNet: Learnable Keypoints and Diffusion for 2D Fresco Reconstruction</h1>
-
-      <div class="authors">
-        <a href="https://scholar.google.com/citations?user=0br9IikAAAAJ&hl=en" target="_blank" rel="noopener">Adeela Islam</a><sup>1,2</sup>,&ensp;
-        <a href="https://scholar.google.com/citations?user=2O-BN9YAAAAJ&hl=it" target="_blank" rel="noopener">Stefano Fiorini</a><sup>1</sup>,&ensp;
-        <a href="https://scholar.google.com/citations?hl=en&user=VbRT0CwAAAAJ&view_op=list_works&sortby=pubdate" target="_blank" rel="noopener">Stuart James</a><sup>3</sup>,&ensp;
-        <a href="https://scholar.google.com/citations?user=lPV9rbkAAAAJ&hl=en" target="_blank" rel="noopener">Pietro Morerio</a><sup>1</sup>,&ensp;
-        <a href="https://scholar.google.com/citations?user=LUzvbGIAAAAJ&hl=en&oi=ao" target="_blank" rel="noopener">Alessio Del Bue</a><sup>1</sup>
-      </div>
-
-      <div class="affils">
-        <span><sup>1</sup>Istituto Italiano di Tecnologia (IIT), Genoa</span>
-        <span><sup>2</sup>Universit&agrave; degli Studi di Genova</span>
-        <span><sup>3</sup>Durham University</span>
-      </div>
-
-      <div class="actions">
-        <a href="https://arxiv.org/pdf/2505.21117" target="_blank" rel="noopener" class="btn btn-primary">
-          <i class="fas fa-file-pdf"></i> Paper
-        </a>
-        <a href="https://arxiv.org/abs/2505.21117" target="_blank" rel="noopener" class="btn">
-          <i class="ai ai-arxiv"></i> arXiv
-        </a>
-        <a href="https://youtu.be/cmmKuJalGWs" target="_blank" rel="noopener" class="btn">
-          <i class="fab fa-youtube"></i> Video
-        </a>
-        <a href="https://github.com/adeeislam/ReassembleNet" target="_blank" rel="noopener" class="btn">
-          <i class="fab fa-github"></i> Code
-        </a>
-        <a href="https://huggingface.co/adeeislam/ReassembleNet" target="_blank" rel="noopener" class="btn">
-          <i class="fas fa-cube"></i> Models
-        </a>
-        <a href="https://huggingface.co/datasets/adeeislam/ReassembleNet-data" target="_blank" rel="noopener" class="btn">
-          <i class="fas fa-database"></i> Data (RePAIR &amp; Semi-Synthetic)
-        </a>
-        <a href="https://repairproject.github.io/RePAIR_dataset/" target="_blank" rel="noopener" class="btn">
-          <i class="far fa-images"></i> RePAIR Benchmark
-        </a>
-      </div>
-
-      <div class="partners">
-        <a href="https://pavis.iit.it/" target="_blank" rel="noopener">
-          <img src="static/images/iit_pavis.png" alt="IIT PAVIS">
-        </a>
-        <a href="https://unige.it/" target="_blank" rel="noopener">
-          <img src="static/images/unige.png" alt="University of Genoa">
-        </a>
-        <a href="https://www.durham.ac.uk/" target="_blank" rel="noopener">
-          <img src="static/images/durham.png" alt="Durham University">
-        </a>
-        <a href="https://www.repairproject.eu/" target="_blank" rel="noopener">
-          <img src="static/images/logo-repair.png" alt="RePAIR Project">
-        </a>
-      </div>
-    </header>
-
     <main>
       <section class="section" id="abstract">
         <div class="section-grid">
@@ -569,7 +680,7 @@
               The task of reassembly is a significant challenge across multiple domains, including archaeology, genomics, and molecular docking, requiring the precise placement and orientation of elements to reconstruct an original structure.
             </p>
             <p>
-              In this work, we address key limitations in state-of-the-art Deep Learning methods for reassembly, namely i) scalability; ii) multimodality; and iii) real-world applicability: beyond square or simple geometric shapes, realistic and complex erosion, or other real-world problems. We propose ReassembleNet, a method that reduces complexity by representing each input piece as a set of contour keypoints and learning to select the most informative ones by Graph Neural Networks pooling inspired techniques.
+              In this work, we address key limitations in state-of-the-art Deep Learning methods for reassembly, namely i) scalability; ii) multimodality; and iii) real-world applicability: beyond square or simple geometric shapes, realistic and complex erosion, or other real-world problems. We propose <strong>ReassembleNet</strong>, a method that reduces complexity by representing each input piece as a set of contour keypoints and learning to select the most informative ones by Graph Neural Networks pooling inspired techniques.
             </p>
             <p>
               ReassembleNet effectively lowers computational complexity while enabling the integration of features from multiple modalities, including both geometric and texture data. Further enhanced through pretraining on a semi-synthetic dataset, we then apply diffusion-based pose estimation to recover the original structure.
@@ -628,7 +739,7 @@
         <div class="section-grid">
           <h2 class="section-label">Results<span class="section-sub">Quantitative</span></h2>
           <figure>
-            <div class="fig-box narrow">
+            <div class="fig-box alt narrow">
               <img src="static/images/tab.png" alt="Results table">
             </div>
             <figcaption>
@@ -655,17 +766,19 @@
         </div>
       </section>
     </main>
+  </div>
 
-    <footer>
+  <footer>
+    <div class="shell">
       <div class="footer-row">
-        <div>ReassembleNet &middot; ICCV 2025</div>
+        <div><span class="footer-brand">ReassembleNet</span> &middot; ICCV 2025</div>
         <div class="footer-links">
           <a href="https://arxiv.org/pdf/2505.21117" target="_blank" rel="noopener"><i class="fas fa-file-pdf"></i> Paper</a>
           <a href="https://github.com/adeeislam/ReassembleNet" target="_blank" rel="noopener"><i class="fab fa-github"></i> Code</a>
         </div>
       </div>
-    </footer>
-  </div>
+    </div>
+  </footer>
 
   <script>
     function copyBib(btn) {
