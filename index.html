@@ -28,15 +28,16 @@
     :root {
       --bg: #FFFFFF;           /* pure white background */
       --surface: #FFFFFF;
-      --soft-tint: #F7F3EE;    /* subtle sand tint inside frames */
-      --ink: #2C2623;          /* warm espresso ink */
-      --muted: #6E625B;
-      --border: #EADFD5;
-      --accent: #C0715B;       /* muted pastel terracotta */
-      --accent-hover: #A65C47;
-      --sage: #6E968D;         /* dusty pastel sage */
-      --sage-hover: #587D75;
-      --sage-soft: #EDF4F2;
+      --soft-tint: #F4F6F9;    /* crisp light cool-gray tint inside frames */
+      --ink: #1E242B;          /* clean charcoal ink */
+      --muted: #5A6572;
+      --border: #E2E7EE;
+      --accent: #2B5B84;       /* refined mineral blue */
+      --accent-hover: #204666;
+      --accent-soft: #EEF4F9;
+      --sage: #3D7A6E;         /* deep fresco teal */
+      --sage-hover: #2E6157;
+      --sage-soft: #ECF4F2;
     }
 
     * {
@@ -150,7 +151,7 @@
       border: 1px solid var(--border);
       border-radius: 14px;
       padding: 2.75rem 3rem 2.4rem;
-      box-shadow: 0 4px 20px rgba(44, 38, 35, 0.03);
+      box-shadow: 0 4px 20px rgba(30, 36, 43, 0.035);
       text-align: center;
     }
 
@@ -160,9 +161,9 @@
       justify-content: center;
       gap: 0.7rem;
       margin-bottom: 1.3rem;
-      padding: 0.35rem 0.9rem;
+      padding: 0.35rem 0.95rem;
       background: var(--sage-soft);
-      border: 1px solid #CFE0DC;
+      border: 1px solid #C6DDD8;
       border-radius: 999px;
     }
 
@@ -202,7 +203,7 @@
     .authors a {
       color: var(--ink);
       font-weight: 500;
-      border-bottom: 1.5px solid rgba(192, 113, 91, 0.32);
+      border-bottom: 1.5px solid rgba(43, 91, 132, 0.28);
     }
 
     .authors a:hover {
@@ -225,7 +226,7 @@
 
     .affils span + span::before {
       content: " · ";
-      color: #C7B9AC;
+      color: #B4BEC9;
       margin: 0 0.25rem;
     }
 
@@ -255,7 +256,7 @@
     .btn:hover {
       border-color: var(--accent);
       color: var(--accent);
-      background: #FBF1ED;
+      background: var(--accent-soft);
       text-decoration: none;
       transform: translateY(-1px);
     }
@@ -295,7 +296,7 @@
       border-radius: 14px;
       padding: 2.5rem 3rem;
       margin-bottom: 1.75rem;
-      box-shadow: 0 2px 12px rgba(44, 38, 35, 0.025);
+      box-shadow: 0 2px 12px rgba(30, 36, 43, 0.025);
       text-align: center;
       scroll-margin-top: 5.5rem;
     }
@@ -319,7 +320,7 @@
       border-radius: 2px;
       background: var(--accent);
       margin: 0.45rem auto 0;
-      opacity: 0.7;
+      opacity: 0.85;
     }
 
     .prose {
@@ -330,7 +331,7 @@
 
     .prose p {
       margin: 0 0 1rem;
-      color: #3A322E;
+      color: #2C343D;
       font-size: 1rem;
     }
 
@@ -346,7 +347,7 @@
       margin: 0 auto;
       padding-bottom: min(51.75%, 517px);
       height: 0;
-      background: #1E1A18;
+      background: #11161B;
       border-radius: 10px;
       overflow: hidden;
       border: 1px solid var(--border);
